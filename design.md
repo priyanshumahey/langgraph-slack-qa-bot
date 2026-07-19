@@ -44,9 +44,9 @@ The agent we want to build is a LangGraph agent and its core model is gpt-5.4 wi
 
 After experimenting a bit and brainstorming, there's a set of tools I've broken this system down into. The core tools are:
 
-1. `search_artifacts`: FTS5 keyword search across all the artifacts
-2. `get_customer_bundle`: returns a compact bundle of a customer and their artifacts
-3. `get_customer_evidence`: returns the full evidence for a customer and their artifacts
+1. `search_artifacts`: FTS5 keyword search across all the artifacts. Should take a list of keywords to search across.
+2. `get_customer_bundle`: returns a compact bundle of one or more customers and their artifacts
+3. `get_customer_evidence`: returns the full evidence for one or more customers and their artifacts
 4. `list_customers`: returns a list of customers based on structured attributes
 5. `get_artifact`: returns the full text of a single artifact from its id
 6. `run_sql`: a guarded single-statement read-only SQL tool for queries
