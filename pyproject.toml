@@ -1,7 +1,10 @@
 [project]
 name = "langgraph-slack-qa-bot"
 version = "0.1.0"
-description = "Add your description here"
+description = "A LangGraph-powered Slack QA bot that answers questions over a SQLite knowledge base."
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "slack-bolt>=1.21.0",
+    "python-dotenv>=1.0.1",
+]
