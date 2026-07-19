@@ -5,6 +5,22 @@ description = "A LangGraph-powered Slack QA bot that answers questions over a SQ
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "langgraph>=0.2.50",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "openai>=1.50.0",
     "slack-bolt>=1.21.0",
     "python-dotenv>=1.0.1",
 ]
+
+[project.scripts]
+qa = "qa_agent.cli:main"
+qa-slack = "qa_agent.slack:main"
+qa-eval = "qa_agent.evals:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qa_agent"]

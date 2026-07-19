@@ -1,2 +1,14 @@
+# Secrets
 .env
-__pycache__
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# SQLite transient sidecars (WAL mode)
+*.sqlite-shm
+*.sqlite-wal
+
+# OS
+.DS_Store

@@ -1,3 +1,9 @@
+"""Golden eval dataset.
+
+Each case pairs a question with the ``expected`` answer and ``must_include``
+substrings (lowercased) that a correct answer must contain.
+"""
+
 CASES = [
     {
         "id": "easy_1_blueharbor_proof",
