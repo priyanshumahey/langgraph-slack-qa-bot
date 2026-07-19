@@ -12,7 +12,7 @@ We want to build this system with a core divide of retrieval (data) layer, reaso
 
 As part of this challenge, there's gonna be a set of eval questions we want to test and optomize for. As we build this agent, we'll use this golden dataset to see how well it performs and continously perform tests to measure if there's any regression as we continue to make changes. Our set of evals is simple and the goal should be to get as many of them right with relatively few tool calls. We'll optomize to reduce the number of tool calls but if there's certain more complex queries that require more tool calls, we'll handle that and won't hyperoptimize for specific requests. Nonetheless, the target for max amount of tool calls is 5 with a preference for 3 or less. 
 
-Evals exist in an eval file (8 of them) that hold information about the question and what the answer must be. We'll use LLM as a judge to ensure evals are met. We'll use an LLM with low reasoning efforts and grade only the factual correctness of the answer and make sure the answer includes things it must include with a final score of 0.0 to 1.0. As part of the evals, we also track the number of tool calls made.
+Evals exist in an eval file (7 of them) that hold information about the question and what the answer must be. We'll use LLM as a judge to ensure evals are met. We'll use an LLM with low reasoning efforts and grade only the factual correctness of the answer and make sure the answer includes things it must include with a final score of 0.0 to 1.0. As part of the evals, we also track the number of tool calls made.
 
 ## Database
 
@@ -34,7 +34,7 @@ A key detail on how we'll be interacting with the database is that's it's read o
 
 ## Actual Agent Design
 
-The core idea we're going to build by is the fact that this database is way too small for RAG and each of the docs don't need to be chunk or split, we can just retrieve them and reason over their entirety.
+The core idea we're going to build by is the fact that this database is small and each of the docs don't need to be chunked or split, we can just retrieve them and reason over their entirety.
 
 ### Core Architecture
 
@@ -59,4 +59,8 @@ The agent needs to be able to handle multi-turn conversations and needs to respo
 
 For conversation management, each slack thread is treated as a conversation and we use the `thread_ts` to map to the LangGraph `thread_id`. As soon as the user makes a request, the agent acks and then starts processing. We should give the user updates every once in a while when we can. We'll make thinking acknowledgements and then run the agent in the background.
 
-We need to make sure Slack is being integrated in a secure way. Every inbound request must be verified and we must use auth tokens for tool calls. Tool auth is always server side. We don't expose a public URL so a decent amount of potential attack vectors are mitigated.
+We need to make sure Slack is being integrated in a secure way. Every inbound request must be verified. Tool auth is always server side. We don't expose a public URL so a decent amount of potential attack vectors are mitigated.
+
+## Limitations
+
+Memory is local and short term. We pass forward entire previous conversations in lieu of proper memory. Furthermore, there will be issues with SQL resource controls due to how SQLite + our code handles locking here. There's also limitations with the in memory system we're using because we can execute multiple messages in the same thread at once and it can cause issues with the memory system.
